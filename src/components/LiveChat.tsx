@@ -209,6 +209,9 @@ export default function LiveChat() {
               >
                 <input
                   type="text"
+                  id="chat-input"
+                  name="chatInput"
+                  aria-label="Chat support message"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder="Ask about courses, stipends, or resume filters..."

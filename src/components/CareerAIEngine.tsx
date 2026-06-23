@@ -137,9 +137,11 @@ export default function CareerAIEngine({ onActionEnroll, onActionApply, isLogged
 
             <form onSubmit={handleAnalyze} className="space-y-4 text-xs">
               <div>
-                <label className="block text-gray-400 font-medium mb-1.5">What are your current skills?</label>
+                <label htmlFor="ai-skills" className="block text-gray-400 font-medium mb-1.5">What are your current skills?</label>
                 <input
                   type="text"
+                  id="ai-skills"
+                  name="skills"
                   required
                   value={skills}
                   onChange={(e) => setSkills(e.target.value)}
@@ -149,9 +151,11 @@ export default function CareerAIEngine({ onActionEnroll, onActionApply, isLogged
               </div>
 
               <div>
-                <label className="block text-gray-400 font-medium mb-1.5">What subjects or trends interest you?</label>
+                <label htmlFor="ai-interests" className="block text-gray-400 font-medium mb-1.5">What subjects or trends interest you?</label>
                 <input
                   type="text"
+                  id="ai-interests"
+                  name="interests"
                   required
                   value={interests}
                   onChange={(e) => setInterests(e.target.value)}
@@ -161,8 +165,10 @@ export default function CareerAIEngine({ onActionEnroll, onActionApply, isLogged
               </div>
 
               <div>
-                <label className="block text-gray-400 font-medium mb-1.5">Your immediate career goal or transition target?</label>
+                <label htmlFor="ai-goal" className="block text-gray-400 font-medium mb-1.5">Your immediate career goal or transition target?</label>
                 <textarea
+                  id="ai-goal"
+                  name="goal"
                   required
                   rows={2}
                   value={goal}

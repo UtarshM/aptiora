@@ -859,6 +859,9 @@ export default function App() {
                 </span>
                 <input
                   type="text"
+                  id="course-search"
+                  name="courseSearch"
+                  aria-label="Search courses"
                   value={courseSearch}
                   onChange={(e) => setCourseSearch(e.target.value)}
                   placeholder="Search course title or tech..."
@@ -1399,9 +1402,10 @@ export default function App() {
                   }} className="space-y-4 text-xs">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-gray-500 font-semibold mb-1.5">Your Full Name</label>
+                        <label htmlFor="support-fullName" className="block text-gray-500 font-semibold mb-1.5">Your Full Name</label>
                         <input
                           type="text"
+                          id="support-fullName"
                           name="fullName"
                           required
                           defaultValue={studentDetails.name}
@@ -1409,9 +1413,10 @@ export default function App() {
                         />
                       </div>
                       <div>
-                        <label className="block text-gray-500 font-semibold mb-1.5 font-sans">Contact Email</label>
+                        <label htmlFor="support-email" className="block text-gray-500 font-semibold mb-1.5 font-sans">Contact Email</label>
                         <input
                           type="email"
+                          id="support-email"
                           name="email"
                           required
                           defaultValue={studentDetails.email}
@@ -1421,8 +1426,8 @@ export default function App() {
                     </div>
 
                     <div>
-                      <label className="block text-gray-500 font-semibold mb-1.5 text-xs">Primary Learning Area of Interest</label>
-                      <select className="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-deep/45 focus:border-brand-deep">
+                      <label htmlFor="support-track" className="block text-gray-500 font-semibold mb-1.5 text-xs">Primary Learning Area of Interest</label>
+                      <select id="support-track" name="track" className="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-deep/45 focus:border-brand-deep">
                         <option>Choose Trackway</option>
                         <option>AI & Machine Learning Pathway</option>
                         <option>Market Intelligence & Advanced Analytics</option>
@@ -1433,8 +1438,10 @@ export default function App() {
                     </div>
 
                     <div>
-                      <label className="block text-gray-500 font-semibold mb-1.5 text-xs">Describe your situation or program inquiries</label>
+                      <label htmlFor="support-inquiry" className="block text-gray-500 font-semibold mb-1.5 text-xs">Describe your situation or program inquiries</label>
                       <textarea
+                        id="support-inquiry"
+                        name="inquiry"
                         required
                         rows={4}
                         placeholder="State your continuous training, goals, and experience details..."
@@ -1539,6 +1546,8 @@ export default function App() {
                   <input 
                     type="email" 
                     id="newsletter-email-input"
+                    name="newsletterEmail"
+                    aria-label="Newsletter email address"
                     placeholder="trainee@gmail.com" 
                     defaultValue={studentDetails.email}
                     className="bg-slate-800 text-[10px] text-white px-2.5 py-1.5 rounded focus:outline-none flex-1 border border-transparent"
@@ -1690,8 +1699,10 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-500 font-semibold mb-1">Proposal Sprints Notes (Optional):</label>
+                    <label htmlFor="proposal-notes" className="block text-slate-500 font-semibold mb-1">Proposal Sprints Notes (Optional):</label>
                     <textarea
+                      id="proposal-notes"
+                      name="proposalNotes"
                       rows={3}
                       value={proposalNotes}
                       onChange={(e) => setProposalNotes(e.target.value)}
@@ -1767,9 +1778,10 @@ export default function App() {
                   setLoginModalOpen(false);
                 }} className="space-y-4 text-xs">
                   <div>
-                    <label className="block text-slate-500 font-semibold mb-1">Standard Contact Email</label>
+                    <label htmlFor="login-email" className="block text-slate-500 font-semibold mb-1">Standard Contact Email</label>
                     <input
                       type="email"
+                      id="login-email"
                       name="loginEmail"
                       required
                       defaultValue={studentDetails.email}
@@ -1778,9 +1790,11 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-500 font-semibold mb-1 font-sans">Authorized Password</label>
+                    <label htmlFor="login-password" className="block text-slate-500 font-semibold mb-1 font-sans">Authorized Password</label>
                     <input
                       type="password"
+                      id="login-password"
+                      name="loginPassword"
                       required
                       defaultValue="••••••••"
                       className="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-deep/45 focus:border-brand-deep"
