@@ -1,0 +1,6 @@
+{
+  "name": "Aptiora",
+  "description": "A premium EdTech platform offering industry-focused courses, remote internships, career development, and intelligence-driven upskilling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
