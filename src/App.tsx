@@ -110,14 +110,30 @@ export default function App() {
   // Current Tab: home, courses, internships, upskills, dashboard, support
   const [currentTab, setCurrentTab] = useState<string>("home");
   
-  // Student Auth Simulation (Pre-populates with Utkarsh's details based on context)
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(true);
-  const [studentDetails, setStudentDetails] = useState({
-    name: "Utkarsh Makwana",
-    email: "UtkarshMakwana14@gmail.com",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop",
-    registeredAt: "2026-06-15"
+  // Student Auth Simulation (Pre-populates with details based on localStorage / context)
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
+    const saved = localStorage.getItem("aptiora_isLoggedIn");
+    return saved !== null ? saved === "true" : true;
   });
+  
+  const [studentDetails, setStudentDetails] = useState(() => {
+    const saved = localStorage.getItem("aptiora_studentDetails");
+    return saved ? JSON.parse(saved) : {
+      name: "Utkarsh Makwana",
+      email: "UtkarshMakwana14@gmail.com",
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop",
+      registeredAt: "2026-06-15"
+    };
+  });
+
+  // Save to localStorage when state changes
+  useEffect(() => {
+    localStorage.setItem("aptiora_isLoggedIn", String(isLoggedIn));
+  }, [isLoggedIn]);
+
+  useEffect(() => {
+    localStorage.setItem("aptiora_studentDetails", JSON.stringify(studentDetails));
+  }, [studentDetails]);
 
   // Local student progress tracking
   const [enrolledCourses, setEnrolledCourses] = useState<string[]>(["web-dev", "ai-ml"]);
@@ -1358,7 +1374,7 @@ export default function App() {
                     <CheckCircle2 className="w-12 h-12 text-brand-deep mx-auto" />
                     <div>
                       <h4 className="text-base font-bold text-slate-900 font-display">Admissions Ticket Received</h4>
-                      <p className="text-xs text-slate-500 mt-1">We have logged your query. Our academic counselor representatives will correspond at UtkarshMakwana14@gmail.com.</p>
+                      <p className="text-xs text-slate-500 mt-1">We have logged your query. Our academic counselor representatives will correspond at {studentDetails.email}.</p>
                     </div>
                     <button
                       onClick={() => setContactFormSubmitted(false)}
@@ -1368,12 +1384,25 @@ export default function App() {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={(e) => { e.preventDefault(); setContactFormSubmitted(true); showToast("Ticket generated! Assigned query coordinator."); }} className="space-y-4 text-xs">
+                  <form onSubmit={(e) => {
+                    e.preventDefault();
+                    const formData = new FormData(e.currentTarget);
+                    const name = formData.get("fullName") as string;
+                    const email = formData.get("email") as string;
+                    setStudentDetails(prev => ({
+                      ...prev,
+                      name: name || prev.name,
+                      email: email || prev.email
+                    }));
+                    setContactFormSubmitted(true);
+                    showToast("Ticket generated! Assigned query coordinator.");
+                  }} className="space-y-4 text-xs">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-gray-500 font-semibold mb-1.5">Your Full Name</label>
                         <input
                           type="text"
+                          name="fullName"
                           required
                           defaultValue={studentDetails.name}
                           className="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-deep/45 focus:border-brand-deep"
@@ -1383,6 +1412,7 @@ export default function App() {
                         <label className="block text-gray-500 font-semibold mb-1.5 font-sans">Contact Email</label>
                         <input
                           type="email"
+                          name="email"
                           required
                           defaultValue={studentDetails.email}
                           className="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-deep/45 focus:border-brand-deep"
@@ -1508,12 +1538,18 @@ export default function App() {
                 <div className="flex gap-2">
                   <input 
                     type="email" 
+                    id="newsletter-email-input"
                     placeholder="trainee@gmail.com" 
                     defaultValue={studentDetails.email}
                     className="bg-slate-800 text-[10px] text-white px-2.5 py-1.5 rounded focus:outline-none flex-1 border border-transparent"
                   />
                   <button 
-                    onClick={() => showToast("Subscribed to Aptiora release streams!")}
+                    onClick={() => {
+                      const input = document.getElementById("newsletter-email-input") as HTMLInputElement;
+                      const val = input?.value || studentDetails.email;
+                      setStudentDetails(prev => ({ ...prev, email: val }));
+                      showToast(`Subscribed ${val} to Aptiora release streams!`);
+                    }}
                     className="bg-brand-deep text-white font-bold text-[10px] px-2.5 rounded hover:bg-brand-electric"
                   >
                     Join
@@ -1720,6 +1756,12 @@ export default function App() {
 
                 <form onSubmit={(e) => {
                   e.preventDefault();
+                  const formData = new FormData(e.currentTarget);
+                  const email = formData.get("loginEmail") as string;
+                  setStudentDetails(prev => ({
+                    ...prev,
+                    email: email || prev.email
+                  }));
                   setIsLoggedIn(true);
                   showToast(`Welcome back to your workspace space! Dashboard synced.`);
                   setLoginModalOpen(false);
@@ -1728,6 +1770,7 @@ export default function App() {
                     <label className="block text-slate-500 font-semibold mb-1">Standard Contact Email</label>
                     <input
                       type="email"
+                      name="loginEmail"
                       required
                       defaultValue={studentDetails.email}
                       className="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-deep/45 focus:border-brand-deep"
